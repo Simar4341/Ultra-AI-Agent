@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { font-family: 'Inter', system-ui, sans-serif; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+  ::selection { background: #7c3aed40; color: inherit; }
+}
+
+@layer components {
+  .prose-agent {
+    @apply text-zinc-200 leading-relaxed;
+  }
+  .prose-agent h1,
+  .prose-agent h2,
+  .prose-agent h3,
+  .prose-agent h4 {
+    @apply font-semibold text-white mt-6 mb-3;
+  }
+  .prose-agent h1 { @apply text-2xl; }
+  .prose-agent h2 { @apply text-xl; }
+  .prose-agent h3 { @apply text-lg; }
+  .prose-agent p { @apply mb-3; }
+  .prose-agent ul,
+  .prose-agent ol { @apply mb-3 pl-5; }
+  .prose-agent li { @apply mb-1; }
+  .prose-agent ul li { @apply list-disc; }
+  .prose-agent ol li { @apply list-decimal; }
+  .prose-agent a { @apply text-accent-400 hover:text-accent-500 underline; }
+  .prose-agent blockquote {
+    @apply border-l-4 border-accent-500 pl-4 my-4 text-zinc-400 italic;
+  }
+  .prose-agent code:not(pre code) {
+    @apply bg-surface-800 text-emerald-400 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+  .prose-agent pre {
+    @apply bg-surface-900 border border-surface-800 rounded-lg overflow-auto my-4;
+  }
+  .prose-agent pre code {
+    @apply text-sm font-mono;
+  }
+  .prose-agent table {
+    @apply w-full border-collapse my-4;
+  }
+  .prose-agent th {
+    @apply bg-surface-800 text-white font-semibold px-4 py-2 text-left border border-surface-700;
+  }
+  .prose-agent td {
+    @apply px-4 py-2 border border-surface-800 text-zinc-300;
+  }
+  .prose-agent tr:hover td {
+    @apply bg-surface-900;
+  }
+  .prose-agent hr {
+    @apply border-surface-700 my-6;
+  }
+  .prose-agent strong { @apply text-white font-semibold; }
+  .prose-agent em { @apply text-zinc-300 italic; }
+
+  .glass {
+    @apply bg-surface-900/80 backdrop-blur-xl border border-surface-800;
+  }
+
+  .btn-primary {
+    @apply bg-accent-600 hover:bg-accent-500 text-white font-medium px-4 py-2 rounded-lg
+    transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+    focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-surface-950;
+  }
+
+  .btn-ghost {
+    @apply text-zinc-400 hover:text-white hover:bg-surface-800 px-3 py-2 rounded-lg
+    transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-surface-700;
+  }
+
+  .input-base {
+    @apply bg-surface-900 border border-surface-700 text-white placeholder-zinc-500
+    rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-accent-500
+    focus:border-transparent transition-all duration-200 w-full;
+  }
+}
+
+/* Typing indicator */
+.typing-dot {
+  @apply inline-block w-1.5 h-1.5 rounded-full bg-accent-400;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(1) { animation-delay: 0ms; }
+.typing-dot:nth-child(2) { animation-delay: 200ms; }
+.typing-dot:nth-child(3) { animation-delay: 400ms; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Code block copy button */
+.code-block-wrapper { position: relative; }
+.code-block-wrapper:hover .copy-btn { opacity: 1; }
+.copy-btn { opacity: 0; transition: opacity 0.2s; }
